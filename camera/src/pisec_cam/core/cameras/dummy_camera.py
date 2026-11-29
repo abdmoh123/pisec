@@ -2,6 +2,7 @@
 
 from collections.abc import Generator
 from dataclasses import dataclass
+from pathlib import Path
 from types import TracebackType
 from typing import Self
 
@@ -101,6 +102,16 @@ class DummyCamera:
         print(f"Captured {len(frames)} frames")
 
         return frames
+
+    def write_video(self, data: list[MatLike], file_path: Path) -> None:  # pyright: ignore[reportUnusedParameter]
+        """Dummy implementation of the write_video method.
+
+        Args:
+            data: The video data to write.
+            file_path: The path to write the video to.
+        """
+        # TODO: Add input in constructor for a callback for this function to
+        # write with
 
     def enable(self) -> None:
         """Enables the fake camera.

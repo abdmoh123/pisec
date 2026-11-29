@@ -2,11 +2,15 @@
 
 import time
 from dataclasses import dataclass
+from pathlib import Path
 from types import TracebackType
 from typing import Self
 
 import cv2
 from cv2.typing import MatLike
+
+from pisec_cam.core.stream_settings import StreamSettings
+from pisec_cam.core.types.video_codec import VideoCodec
 
 
 @dataclass
@@ -19,16 +23,19 @@ class OpenCVCamera:
     """
 
     _camera_id: int
+    _fps: int
     camera: cv2.VideoCapture | None = None
 
-    def __init__(self, camera_id: int = 0) -> None:
+    def __init__(self, camera_id: int = 0, fps: int = 24) -> None:
         """Initializes the camera.
 
         Args:
             camera_id: The internal id of the camera to use, defaults to 0 (main
               camera).
+            fps: The frames per second for all videos recorded, defaults to 24.
         """
         self._camera_id = camera_id
+        self._fps = fps
         self.enable()
 
     def __enter__(self) -> Self:
@@ -70,7 +77,7 @@ class OpenCVCamera:
         if self.camera is None:
             raise RuntimeError("Camera is not enabled")
 
-        frame_rate: int = 24  # fps
+        frame_rate: int = self._fps
         frame_time: float = 1.0 / frame_rate
 
         frames: list[MatLike] = []
@@ -96,6 +103,36 @@ class OpenCVCamera:
         print(f"Captured {len(frames)} frames")
 
         return frames
+
+    def stream_video_to_file(
+        self, file_path: Path, settings: StreamSettings
+    ) -> None:
+        """Streams data straight to the file instead of keeping it in memory."""
+        if self.camera is None:
+            raise RuntimeError("Camera is not enabled")
+
+        width: int = int(self.camera.get(cv2.CAP_PROP_FRAME_WIDTH))
+        height: int = int(self.camera.get(cv2.CAP_PROP_FRAME_HEIGHT))
+        match settings.codec:
+            case VideoCodec.MPEG4:
+                writer = cv2.VideoWriter(
+                    filename=file_path,
+                    fourcc=cv2.VideoWriter_fourcc(*"mp4v"),  # pyright: ignore[reportUnknownArgumentType, reportUnknownMemberType, reportAttributeAccessIssue]
+                    fps=self._fps,
+                    frameSize=(width, height),
+                )
+            case _:
+                raise NotImplementedError(
+                    f"{settings.codec} codec not implemented"
+                )
+
+        time_end: float = time.monotonic() + settings.duration_s
+        try:
+            while time.monotonic() < time_end:
+                frame = self.capture_frame()
+                _ = writer.write(frame)
+        finally:
+            writer.release()
 
     def enable(self) -> None:
         """Enables the camera."""

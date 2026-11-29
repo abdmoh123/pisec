@@ -1,9 +1,12 @@
 """Protocol for camera implementations."""
 
+from pathlib import Path
 from types import TracebackType
 from typing import Protocol, Self
 
 from cv2.typing import MatLike
+
+from pisec_cam.core.stream_settings import StreamSettings
 
 
 class Camera(Protocol):
@@ -38,6 +41,17 @@ class Camera(Protocol):
 
         Returns:
             A list of frames captured during the recording.
+        """
+        ...
+
+    def stream_video_to_file(
+        self, file_path: Path, settings: StreamSettings
+    ) -> None:
+        """Streams video data straight to a file.
+
+        Args:
+            file_path: File path to stream the recording to.
+            settings: Data to configure the stream's properties (e.g. codec).
         """
         ...
 

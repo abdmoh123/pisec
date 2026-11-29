@@ -1,11 +1,17 @@
 """Pi camera 2 implementation for raspberry pi devices."""
 
 import time
+from pathlib import Path
 from types import TracebackType
 from typing import Any, Self
 
 from cv2.typing import MatLike
 from picamera2 import Picamera2  # pyright: ignore[reportMissingTypeStubs]
+from picamera2.encoders import Encoder, H264Encoder  # pyright: ignore[reportMissingTypeStubs]
+from picamera2.outputs import FfmpegOutput, Output  # pyright: ignore[reportMissingTypeStubs]
+
+from pisec_cam.core.stream_settings import StreamSettings
+from pisec_cam.core.types.video_codec import VideoCodec
 
 
 class PiCamera:
@@ -98,6 +104,26 @@ class PiCamera:
             finally:
                 request.release()
         return frames
+
+    def stream_video_to_file(
+        self, file_path: Path, settings: StreamSettings
+    ) -> None:
+        """Streams data straight to the file instead of keeping it in memory."""
+        match settings.codec:
+            case VideoCodec.H264:
+                encoder: Encoder = H264Encoder(bitrate=settings.bitrate)
+            case _:
+                raise NotImplementedError(
+                    f"{settings.codec} codec not implemented"
+                )
+
+        output: Output = FfmpegOutput(file_path)
+
+        self.camera.start_encoder(encoder, output, name="main")  # pyright: ignore[reportUnknownMemberType]
+        try:
+            time.sleep(settings.duration_s)
+        finally:
+            self.camera.stop_encoder(encoder)  # pyright: ignore[reportUnknownMemberType]
 
     def enable(self) -> None:
         """Enables the camera."""
