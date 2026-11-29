@@ -6,7 +6,13 @@ from pathlib import Path
 from types import TracebackType
 from typing import Self
 
-import cv2
+from cv2 import (  # type: ignore[attr-defined]
+    CAP_PROP_FRAME_HEIGHT,
+    CAP_PROP_FRAME_WIDTH,
+    VideoCapture,
+    VideoWriter,
+    VideoWriter_fourcc,  # pyright: ignore[reportAttributeAccessIssue, reportUnknownVariableType]
+)
 from cv2.typing import MatLike
 
 from pisec_cam.core.stream_settings import StreamSettings
@@ -24,7 +30,7 @@ class OpenCVCamera:
 
     _camera_id: int
     _fps: int
-    camera: cv2.VideoCapture | None = None
+    camera: VideoCapture | None = None
 
     def __init__(self, camera_id: int = 0, fps: int = 24) -> None:
         """Initializes the camera.
@@ -111,13 +117,13 @@ class OpenCVCamera:
         if self.camera is None:
             raise RuntimeError("Camera is not enabled")
 
-        width: int = int(self.camera.get(cv2.CAP_PROP_FRAME_WIDTH))
-        height: int = int(self.camera.get(cv2.CAP_PROP_FRAME_HEIGHT))
+        width: int = int(self.camera.get(CAP_PROP_FRAME_WIDTH))
+        height: int = int(self.camera.get(CAP_PROP_FRAME_HEIGHT))
         match settings.codec:
             case VideoCodec.MPEG4:
-                writer = cv2.VideoWriter(
+                writer = VideoWriter(
                     filename=file_path,
-                    fourcc=cv2.VideoWriter_fourcc(*"mp4v"),  # pyright: ignore[reportUnknownArgumentType, reportUnknownMemberType, reportAttributeAccessIssue]
+                    fourcc=VideoWriter_fourcc(*"mp4v"),  # pyright: ignore[reportUnknownArgumentType]
                     fps=self._fps,
                     frameSize=(width, height),
                 )
@@ -140,7 +146,7 @@ class OpenCVCamera:
             print("Camera already enabled")
             return
 
-        self.camera = cv2.VideoCapture(self._camera_id)
+        self.camera = VideoCapture(self._camera_id)
         if not self.camera.isOpened():
             self.disable()
             raise RuntimeError("Failed to open camera")
