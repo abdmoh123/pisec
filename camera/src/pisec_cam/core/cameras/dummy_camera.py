@@ -9,6 +9,8 @@ from typing import Self
 import numpy as np
 from cv2.typing import MatLike
 
+from pisec_cam.core.stream_settings import StreamSettings
+
 _black_frame: MatLike = np.zeros((480, 640, 3), dtype=np.uint8)
 _white_frame: MatLike = np.full((480, 640, 3), 255, dtype=np.uint8)
 
@@ -103,12 +105,16 @@ class DummyCamera:
 
         return frames
 
-    def write_video(self, data: list[MatLike], file_path: Path) -> None:  # pyright: ignore[reportUnusedParameter]
-        """Dummy implementation of the write_video method.
+    def stream_video_to_file(
+        self,
+        file_path: Path,  # pyright: ignore[reportUnusedParameter]
+        settings: StreamSettings,  # pyright: ignore[reportUnusedParameter]
+    ) -> None:
+        """Dummy implementation of the stream_video_to_file method.
 
         Args:
-            data: The video data to write.
-            file_path: The path to write the video to.
+            file_path: File path to stream the recording to.
+            settings: Data to configure the stream's properties (e.g. codec).
         """
         # TODO: Add input in constructor for a callback for this function to
         # write with
