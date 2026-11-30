@@ -132,6 +132,8 @@ class OpenCVCamera:
                     f"{settings.codec} codec not implemented"
                 )
 
+        # TODO: Delete file if it got cancelled
+        print("Recording started...")
         time_end: float = time.monotonic() + settings.duration_s
         try:
             while time.monotonic() < time_end:
@@ -139,6 +141,7 @@ class OpenCVCamera:
                 _ = writer.write(frame)
         finally:
             writer.release()
+        print(f"Finished recording to {file_path}")
 
     def enable(self) -> None:
         """Enables the camera."""
