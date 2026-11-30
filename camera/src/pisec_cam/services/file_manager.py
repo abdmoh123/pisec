@@ -5,7 +5,9 @@ from pathlib import Path
 
 from cv2.typing import MatLike
 
+from pisec_cam.core.cameras.camera import Camera
 from pisec_cam.core.serializers.serializer import Serializer
+from pisec_cam.core.stream_settings import StreamSettings
 from pisec_cam.services.file_name_generator import FileNameGenerator
 
 
@@ -33,6 +35,37 @@ class FileManager:
             True if the directory is full, False otherwise.
         """
         return self.max_files > 0 and num_files >= self.max_files
+
+    def save_video(
+        self,
+        camera: Camera,
+        settings: StreamSettings,
+        file_name_generator: FileNameGenerator,
+    ) -> None:
+        """Saves a video or image to the directory.
+
+        Also ensures the max number of files is not exceeded.
+
+        Args:
+            camera: The camera object that will stream the video to the file.
+            settings: What settings the streaming process will take (codec,
+                bitrate, duration).
+            file_name_generator: Function to generate the file name.
+
+        Raises:
+            FileExistsError: If the file already exists.
+        """
+        # Ensure the max number of files is not exceeded
+        while self.__is_full(len(self.get_files())):
+            self.delete_oldest_file()
+
+        # Ensure no files are overwritten
+        file_path = self.directory / file_name_generator()
+        if file_path.exists():
+            raise FileExistsError(file_path)
+
+        # WARN: Can raise errors
+        camera.stream_video_to_file(file_path, settings)
 
     def save_data(
         self,
