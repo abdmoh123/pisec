@@ -18,13 +18,11 @@ stateDiagram-v2
     Detecting --> if_detected
     if_detected --> Recording: if motion
     if_detected --> Sleeping: if no motion
-    Recording --> Saving: Save
-    Saving --> Sleeping: Sleep
+    Recording --> Sleeping: Sleep
     Sleeping --> Detecting: Wake
 
     Detecting --> Stopped: Error
     Recording --> Stopped: Error
-    Saving --> Stopped: Error
     Sleeping --> Stopped: Error
 
     Stopped --> [*]
