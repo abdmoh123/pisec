@@ -2,11 +2,9 @@
 
 from dataclasses import dataclass
 
-from cv2.typing import MatLike
-
 from pisec_cam.core.cameras.camera import Camera
-from pisec_cam.core.serializers.serializer import Serializer
 from pisec_cam.core.state_machine import SMContext
+from pisec_cam.core.stream_settings import StreamSettings
 from pisec_cam.services.file_manager import FileManager
 from pisec_cam.services.motion.motion_detector import MotionDetectorService
 
@@ -14,6 +12,8 @@ from pisec_cam.services.motion.motion_detector import MotionDetectorService
 @dataclass(frozen=True)
 class CameraSettings:
     """Settings for the camera."""
+
+    stream_settings: StreamSettings
 
     wait_time_ms: int = 1000
     detect_delta_ms: int = 500
@@ -27,8 +27,5 @@ class CameraCtx(SMContext):
     camera: Camera
     motion_detector: MotionDetectorService
     file_manager: FileManager
-    serializer: Serializer
 
     settings: CameraSettings
-
-    data: list[MatLike] | None = None

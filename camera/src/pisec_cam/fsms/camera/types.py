@@ -8,7 +8,6 @@ class CameraState(StrEnum):
 
     DETECTING = auto()
     RECORDING = auto()
-    SAVING = auto()
     SLEEPING = auto()
     STOPPED = auto()
 
@@ -17,7 +16,6 @@ class CameraEvent(StrEnum):
     """The events of the camera."""
 
     RECORD = auto()
-    SAVE = auto()
     SLEEP = auto()
     WAKE = auto()
     STOP = auto()

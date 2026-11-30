@@ -15,6 +15,9 @@ from pisec_cam.services.data_setup_service import (
 )
 from pisec_cam.services.factories.camera_factory import create_camera
 from pisec_cam.services.factories.loop_policy_factory import create_loop_policy
+from pisec_cam.services.factories.stream_settings_factory import (
+    create_stream_settings,
+)
 from pisec_cam.services.file_manager import FileManager
 from pisec_cam.services.motion.frame_difference_detector import (
     CV2FrameDifferenceDetectorService,
@@ -60,15 +63,20 @@ def serve(
     with create_camera(settings.camera_type) as camera:
         motion_detector = CV2FrameDifferenceDetectorService(camera)
         file_manager = FileManager(video_dir_path, max_files)
-        serializer = OpenCVSerializer()
 
         camera_fsm = SurveillanceSystem(
             CameraCtx(
                 camera,
                 motion_detector,
                 file_manager,
-                serializer,
-                CameraSettings(wait_time_ms, delta_ms, video_length_s),
+                CameraSettings(
+                    create_stream_settings(
+                        settings.camera_type, video_length_s
+                    ),
+                    wait_time_ms,
+                    delta_ms,
+                    video_length_s,
+                ),
             )
         )
 

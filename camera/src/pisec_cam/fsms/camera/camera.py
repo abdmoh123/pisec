@@ -25,8 +25,10 @@ def _motion_detect_guard(context: CameraCtx) -> bool:
     _motion_detect_guard,
 )
 def _record_action(context: CameraCtx) -> None:
-    context.data = context.camera.start_recording(
-        context.settings.video_length_s
+    context.file_manager.save_video(
+        context.camera,
+        context.settings.stream_settings,
+        generate_timestamp_video_name,
     )
 
 
@@ -40,20 +42,7 @@ def _skip_record_action(_: CameraCtx) -> None:
 
 
 @camera_fsm.transition(
-    CameraState.RECORDING, CameraState.SAVING, CameraEvent.SAVE
-)
-def _save_action(context: CameraCtx) -> None:
-    if not context.data:
-        raise ValueError("No data to save")
-
-    context.file_manager.save_data(
-        context.data, generate_timestamp_video_name, context.serializer
-    )
-    context.data = None
-
-
-@camera_fsm.transition(
-    (CameraState.DETECTING, CameraState.SAVING),
+    (CameraState.DETECTING, CameraState.RECORDING),
     CameraState.SLEEPING,
     CameraEvent.SLEEP,
 )
@@ -73,7 +62,6 @@ def _wake_action(context: CameraCtx) -> None:  # pyright: ignore[reportUnusedPar
     (
         CameraState.DETECTING,
         CameraState.RECORDING,
-        CameraState.SAVING,
         CameraState.SLEEPING,
     ),
     CameraState.STOPPED,

@@ -23,23 +23,14 @@ class SurveillanceSystem:
 
     _event_loop: ClassVar[tuple[CameraEvent, ...]] = (
         CameraEvent.RECORD,
-        CameraEvent.SAVE,
         CameraEvent.SLEEP,
         CameraEvent.WAKE,
     )
-    # Don't run the save event if the camera is in the detect state
-    # As no data has been recorded
-    _skip_transitions: ClassVar[list[tuple[CameraState, CameraEvent]]] = [
-        (CameraState.DETECTING, CameraEvent.SAVE)
-    ]
 
     def events(self) -> Generator[CameraEvent]:
         """Iterates through the event loop of the camera system."""
         while True:
-            for event in SurveillanceSystem._event_loop:
-                if (self.state, event) in SurveillanceSystem._skip_transitions:
-                    continue
-                yield event
+            yield from SurveillanceSystem._event_loop
 
     def handle_event(self, event: CameraEvent) -> None:
         """Handles an event and updates the camera system state.
