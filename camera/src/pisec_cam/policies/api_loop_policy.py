@@ -29,10 +29,11 @@ class APILoopPolicy(AbstractLoopPolicy):
                 # Exit the loop if the camera is stopped.
                 if self.camera_system.state is CameraState.STOPPED:
                     break
+                # Line below will change the state of the camera state machine
                 self.camera_system.handle_event(event)
 
                 # Upload the video if the API server is reachable
-                if self.camera_system.state is CameraState.SAVING:
+                if self.camera_system.state is CameraState.RECORDING:
                     try:
                         api_service.upload_video(
                             self.camera_system.context.file_manager.get_latest_file()
