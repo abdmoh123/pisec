@@ -1,4 +1,5 @@
 """Pi camera 2 implementation for raspberry pi devices."""
+# pyright: reportMissingImports=false, reportUnknownMemberType=false, reportUnknownVariableType=false, reportUnknownArgumentType=false
 
 import time
 from pathlib import Path
@@ -6,9 +7,9 @@ from types import TracebackType
 from typing import Any, Self
 
 from cv2.typing import MatLike
-from picamera2 import Picamera2  # pyright: ignore[reportMissingTypeStubs]
-from picamera2.encoders import Encoder, H264Encoder  # pyright: ignore[reportMissingTypeStubs]
-from picamera2.outputs import FfmpegOutput, Output  # pyright: ignore[reportMissingTypeStubs]
+from picamera2 import Picamera2  # type: ignore[import-not-found]
+from picamera2.encoders import Encoder, H264Encoder  # type: ignore[import-not-found]
+from picamera2.outputs import FfmpegOutput, Output  # type: ignore[import-not-found]
 
 from pisec_cam.core.stream_settings import StreamSettings
 from pisec_cam.core.types.video_codec import VideoCodec
@@ -36,12 +37,12 @@ class PiCamera:
         try:
             # RGB888 actually puts it in BGR format that opencv understands
             self._config: dict[str, Any] = (  # pyright: ignore[reportExplicitAny]
-                self.camera.create_video_configuration(  # pyright: ignore[reportUnknownMemberType]
+                self.camera.create_video_configuration(
                     main={"size": (width, height), "format": "RGB888"},
                     controls={"FrameRate": self._fps},
                 )
             )
-            self.camera.configure(self._config)  # pyright: ignore[reportUnknownMemberType]
+            self.camera.configure(self._config)
         except BaseException:
             self.camera.close()
             raise
@@ -77,7 +78,7 @@ class PiCamera:
         if not self.is_enabled:
             raise RuntimeError("Camera is not enabled")
 
-        frame: MatLike = self.camera.capture_array("main")  # pyright: ignore[reportUnknownMemberType]
+        frame: MatLike = self.camera.capture_array("main")
         return frame
 
     def start_recording(self, time_s: float = 600) -> list[MatLike]:
@@ -98,7 +99,7 @@ class PiCamera:
         frames: list[MatLike] = []
         time_end = time.monotonic() + time_s
         while time.monotonic() < time_end:
-            request = self.camera.capture_request()  # pyright: ignore[reportUnknownMemberType]
+            request = self.camera.capture_request()
             try:
                 frames.append(request.make_array("main"))
             finally:
@@ -119,18 +120,18 @@ class PiCamera:
 
         output: Output = FfmpegOutput(file_path)
 
-        self.camera.start_encoder(encoder, output, name="main")  # pyright: ignore[reportUnknownMemberType]
+        self.camera.start_encoder(encoder, output, name="main")
         try:
             time.sleep(settings.duration_s)
         finally:
-            self.camera.stop_encoder(encoder)  # pyright: ignore[reportUnknownMemberType]
+            self.camera.stop_encoder(encoder)
 
     def enable(self) -> None:
         """Enables the camera."""
         if self.is_enabled:
             return
 
-        self.camera.start()  # pyright: ignore[reportUnknownMemberType]
+        self.camera.start()
         self._is_enabled = True
 
     def disable(self) -> None:
