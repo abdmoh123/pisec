@@ -132,15 +132,20 @@ class OpenCVCamera:
                     f"{settings.codec} codec not implemented"
                 )
 
-        # TODO: Delete file if it got cancelled
         print("Recording started...")
         time_end: float = time.monotonic() + settings.duration_s
+        completed: bool = False
         try:
             while time.monotonic() < time_end:
                 frame = self.capture_frame()
                 _ = writer.write(frame)
+            completed = True
         finally:
             writer.release()
+            # In case the streaming failed or was cut short/cancelled
+            if not completed:
+                file_path.unlink(missing_ok=True)
+                print(f"Recording failed/cancelled: Deleted {file_path}")
         print(f"Finished recording to {file_path}")
 
     def enable(self) -> None:

@@ -120,11 +120,18 @@ class PiCamera:
 
         output: Output = FfmpegOutput(file_path)
 
+        print("Recording started...")
+        completed: bool = False
         self.camera.start_encoder(encoder, output, name="main")
         try:
             time.sleep(settings.duration_s)
+            completed = True
         finally:
             self.camera.stop_encoder(encoder)
+            if not completed:
+                file_path.unlink(missing_ok=True)
+                print(f"Recording failed/cancelled: Deleted {file_path}")
+        print(f"Finished recording to {file_path}")
 
     def enable(self) -> None:
         """Enables the camera."""
