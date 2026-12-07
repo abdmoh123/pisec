@@ -1,5 +1,6 @@
 """Stores configs or settings for the app."""
 
+import importlib.util
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -9,7 +10,12 @@ from pisec_cam.core.types.camera_type import CameraType
 from pisec_cam.core.types.loop_policy_type import LoopPolicyType
 
 
-def get_default_data_dir() -> Path:
+def picamera2_available() -> bool:
+    """Checks if picamera2 is installed."""
+    return importlib.util.find_spec("picamera2") is not None
+
+
+def _get_default_data_dir() -> Path:
     """Function for getting the default path for the app's config directory.
 
     Returns:
@@ -27,6 +33,15 @@ def get_default_data_dir() -> Path:
             raise UnsupportedPlatformError(
                 platform=os.name, message="Unable to get default data directory"
             )
+
+
+def _get_camera_type() -> CameraType:
+    """Gets camera type from environment variable, handling edge cases."""
+    camera_type_str = os.environ.get("CAMERA_TYPE", "opencv")
+    # Force opencv camera type if system cannot use pi camera
+    if camera_type_str == "pi" and not picamera2_available():
+        camera_type_str = "opencv"
+    return CameraType(camera_type_str)
 
 
 @dataclass(frozen=True)
@@ -50,15 +65,11 @@ class Settings:
 
     data_dir: Path = field(
         default_factory=lambda: Path(
-            os.environ.get("DATA_DIR", str(get_default_data_dir()))
+            os.environ.get("DATA_DIR", str(_get_default_data_dir()))
         )
     )
 
-    camera_type: CameraType = field(
-        default_factory=lambda: CameraType(
-            os.environ.get("CAMERA_TYPE", "opencv")
-        )
-    )
+    camera_type: CameraType = field(default_factory=_get_camera_type)
 
     opencv_camera_id: int = field(
         default_factory=lambda: int(os.environ.get("OPENCV_CAMERA_ID") or 0)
