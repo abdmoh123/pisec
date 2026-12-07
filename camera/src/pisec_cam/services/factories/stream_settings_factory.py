@@ -18,6 +18,12 @@ def create_stream_settings(
         Stream settings suitable for the camera type.
     """
     match camera_type:
+        case CameraType.PI:
+            return StreamSettings(
+                duration_s=duration_s,
+                codec=VideoCodec.H264,
+                bitrate=10_000_000,
+            )
         case CameraType.OPENCV | CameraType.DUMMY:
             return StreamSettings(
                 duration_s=duration_s,
