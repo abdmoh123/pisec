@@ -28,7 +28,7 @@ class CameraService:
     serializer: Serializer
     file_manager: FileManager
 
-    def record_video(self, seconds: int) -> None:
+    def record_video(self, seconds: float) -> None:
         """Creates a video recording of the camera.
 
         Args:

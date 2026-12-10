@@ -6,7 +6,7 @@ from typing import Protocol
 class MotionDetectorService(Protocol):
     """Protocol for motion detection services."""
 
-    def detect_motion(self, delta_ms: int = 1000) -> bool:
+    def detect_motion(self, delta_ms: float = 1000) -> bool:
         """Detects motion in the camera feed.
 
         Args:

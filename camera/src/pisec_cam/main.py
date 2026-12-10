@@ -29,9 +29,9 @@ app = typer.Typer()
 
 @app.command()
 def serve(
-    wait_time_ms: int = 1000,
-    delta_ms: int = 500,
-    video_length_s: int = 10,
+    wait_time_ms: float = 1000,
+    delta_ms: float = 500,
+    video_length_s: float = 10,
     video_dir: str | None = None,
     max_files: int = 5,
 ) -> None:
@@ -75,7 +75,6 @@ def serve(
                     ),
                     wait_time_ms,
                     delta_ms,
-                    video_length_s,
                 ),
             )
         )
@@ -88,7 +87,7 @@ def serve(
 
 @app.command()
 def record(
-    seconds: int = 600,
+    seconds: float = 600,
     video_dir: str | None = None,
     opencv_cam_id: int | None = None,
 ) -> None:

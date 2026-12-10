@@ -15,9 +15,8 @@ class CameraSettings:
 
     stream_settings: StreamSettings
 
-    wait_time_ms: int = 1000
-    detect_delta_ms: int = 500
-    video_length_s: int = 10
+    wait_time_ms: float = 1000
+    detect_delta_ms: float = 500
 
 
 @dataclass
