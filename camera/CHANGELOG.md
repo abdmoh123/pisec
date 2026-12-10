@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Pi support with Picamera2-based camera types
+- Dockerfile for pi builds
+- Script for setting up development on Pi device
+
+### Changed
+
+- All time values (e.g. sleep time) are floats instead of integers
+
+### Fixed
+
+- Videos recorded should have more consistent frame pacing (not sped up)
+- Running out of memory when recording long videos in serve command
+
 ## [0.2.1] - 2026-11-14
 
 ### Added
