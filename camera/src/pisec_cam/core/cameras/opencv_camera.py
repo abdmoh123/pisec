@@ -29,10 +29,10 @@ class OpenCVCamera:
     """
 
     _camera_id: int
-    _fps: int
+    _fps: float
     camera: VideoCapture | None = None
 
-    def __init__(self, camera_id: int = 0, fps: int = 24) -> None:
+    def __init__(self, camera_id: int = 0) -> None:
         """Initializes the camera.
 
         Args:
@@ -41,8 +41,14 @@ class OpenCVCamera:
             fps: The frames per second for all videos recorded, defaults to 24.
         """
         self._camera_id = camera_id
-        self._fps = fps
         self.enable()
+
+        # Get estimate FPS
+        time_start: float = time.monotonic()
+        for _ in range(30):
+            __ = self.capture_frame()
+        time_end: float = time.monotonic()
+        self._fps = (time_end - time_start) / 30.0
 
     def __enter__(self) -> Self:
         """Method for use with the 'with' statement."""
@@ -83,30 +89,22 @@ class OpenCVCamera:
         if self.camera is None:
             raise RuntimeError("Camera is not enabled")
 
-        frame_rate: int = self._fps
-        frame_time: float = 1.0 / frame_rate
-
+        print("Recording started...")
         frames: list[MatLike] = []
-        frames_to_capture = int(time_s * frame_rate)
-        print(f"Capturing {frames_to_capture} frames")
-        for i in range(frames_to_capture):
-            start_time: float = time.monotonic()
+        dropped_frames: int = 0
+        time_end: float = time.monotonic() + time_s
+        while time.monotonic() < time_end:
             ret, frame = self.camera.read()
 
-            # If the frame couldn't be captured, break early
+            # If the frame couldn't be captured, drop it
             if not ret:
-                break
+                dropped_frames += 1
+                # Extend the previous frame to keep the frame pacing consistent
+                frames.append(frames[len(frames) - 1])
+                continue
 
             frames.append(frame)
-            end_time: float = time.monotonic()
-            time_taken = end_time - start_time
-            # Ensure sleep time isn't negative
-            time.sleep(max(0, frame_time - time_taken))
-            print(
-                f"Time taken/frame time: {time_taken}/{frame_time} seconds",
-                f"\nframe: {i}/{frames_to_capture}",
-            )
-        print(f"Captured {len(frames)} frames")
+        print(f"Captured {len(frames)} frames, dropped {dropped_frames} frames")
 
         return frames
 
