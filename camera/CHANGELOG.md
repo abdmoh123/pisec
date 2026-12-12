@@ -15,12 +15,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- FPS values are in floats instead of integers
 - All time values (e.g. sleep time) are floats instead of integers
 
 ### Fixed
 
 - Videos recorded should have more consistent frame pacing (not sped up)
-- Running out of memory when recording long videos in serve command
+- Running out of memory when recording long videos
 
 ## [0.2.1] - 2026-11-14
 
