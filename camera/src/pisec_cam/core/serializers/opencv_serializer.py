@@ -15,13 +15,13 @@ from pisec_cam.core.exceptions.serialization import SerializationError
 class OpenCVSerializer:
     """OpenCV based implementation of the Serializer protocol."""
 
-    def __init__(self, fps: int = 24) -> None:
+    def __init__(self, fps: float = 24) -> None:
         """Creates a new OpenCVSerializer instance.
 
         Args:
             fps: Frames per second to write the file. Defaults to 24 fps.
         """
-        self._fps: int = fps
+        self._fps: float = fps
 
     def write_video(self, data: list[MatLike], file_path: Path) -> None:
         """OpenCV based implementation of the write_video method.

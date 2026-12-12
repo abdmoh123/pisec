@@ -19,7 +19,7 @@ class PiCamera:
     """picamera2-based implementation for the Camera protocol class."""
 
     def __init__(
-        self, fps: int = 24, width: int = 640, height: int = 480
+        self, fps: float = 24, width: int = 640, height: int = 480
     ) -> None:
         """Creates a new instance of a PiCamera object.
 
@@ -33,7 +33,8 @@ class PiCamera:
         self.camera: Picamera2 = Picamera2()
         self._is_enabled: bool = False
 
-        self._fps: int = fps
+        self._fps: float = fps
+
         try:
             # RGB888 actually puts it in BGR format that opencv understands
             self._config: dict[str, Any] = (  # pyright: ignore[reportExplicitAny]
@@ -153,7 +154,7 @@ class PiCamera:
         self._is_enabled = False
 
     @property
-    def fps(self) -> int:
+    def fps(self) -> float:
         """The fps of the camera.
 
         Returns:
