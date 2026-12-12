@@ -5,7 +5,6 @@ from pathlib import Path
 import typer
 
 from pisec_cam.config import settings
-from pisec_cam.core.cameras.opencv_camera import OpenCVCamera
 from pisec_cam.core.serializers.opencv_serializer import OpenCVSerializer
 from pisec_cam.core.types.loop_policy_type import LoopPolicyType
 from pisec_cam.fsms.camera.data import CameraCtx, CameraSettings
@@ -89,7 +88,6 @@ def serve(
 def record(
     seconds: float = 600,
     video_dir: str | None = None,
-    opencv_cam_id: int | None = None,
 ) -> None:
     """Starts the camera recording routine.
 
@@ -98,16 +96,12 @@ def record(
             Defaults to 600s (10mins).
         video_dir: An override for the directory (string) to save the video to.
             Defaults to the environment variable value (<data_dir>/recordings).
-        opencv_cam_id: An override for the camera ID to pass into opencv.
-            Defaults to the environment variable (0 by default).
     """
     env_video_dir = settings.video_dir
     video_dir_path = Path(video_dir or env_video_dir).resolve()
     video_dir_path.mkdir(parents=True, exist_ok=True)
 
-    camera_id = opencv_cam_id or settings.opencv_camera_id
-
-    with OpenCVCamera(camera_id) as camera:
+    with create_camera(settings.camera_type) as camera:
         # Negative max_files disables the check
         file_manager = FileManager(video_dir_path, max_files=-1)
         serializer = OpenCVSerializer()
@@ -116,24 +110,18 @@ def record(
 
 
 @app.command()
-def shoot(
-    photo_dir: str | None = None, opencv_cam_id: int | None = None
-) -> None:
+def shoot(photo_dir: str | None = None) -> None:
     """Captures the current frame from the camera.
 
     Args:
         photo_dir: An override for the directory (string) to save the photo to.
             Defaults to the environment variable value (<data_dir>/photos).
-        opencv_cam_id: An override for the camera ID to pass into opencv.
-            Defaults to the environment variable (0 by default).
     """
     env_photo_dir = settings.photo_dir
     photo_dir_path = Path(photo_dir or env_photo_dir).resolve()
     photo_dir_path.mkdir(parents=True, exist_ok=True)
 
-    camera_id = opencv_cam_id or settings.opencv_camera_id
-
-    with OpenCVCamera(camera_id) as camera:
+    with create_camera(settings.camera_type) as camera:
         # Negative max_files disables the check
         file_manager = FileManager(photo_dir_path, max_files=-1)
         serializer = OpenCVSerializer()
