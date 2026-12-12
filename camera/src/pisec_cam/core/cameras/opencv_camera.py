@@ -38,17 +38,20 @@ class OpenCVCamera:
         Args:
             camera_id: The internal id of the camera to use, defaults to 0 (main
               camera).
-            fps: The frames per second for all videos recorded, defaults to 24.
         """
         self._camera_id = camera_id
         self.enable()
 
+        if self.camera is None:
+            raise RuntimeError("Camera is not enabled")
+
         # Get estimate FPS
         time_start: float = time.monotonic()
         for _ in range(30):
-            __ = self.capture_frame()
+            # Ignore any failed frame reads (not important for estimating FPS)
+            __ = self.camera.read()
         time_end: float = time.monotonic()
-        self._fps = (time_end - time_start) / 30.0
+        self._fps = 30.0 / (time_end - time_start)
 
     def __enter__(self) -> Self:
         """Method for use with the 'with' statement."""
@@ -89,6 +92,14 @@ class OpenCVCamera:
         if self.camera is None:
             raise RuntimeError("Camera is not enabled")
 
+        # Fallback frame if first frame failed to be captured
+        width: int = int(self.camera.get(CAP_PROP_FRAME_WIDTH))
+        height: int = int(self.camera.get(CAP_PROP_FRAME_HEIGHT))
+        black_frame = generate_black_frame(width, height)
+
+        # NOTE: On slower computers, the error handling inside the loop might
+        # make the actual FPS be slightly different from the input one, which
+        # would result in slightly longer video lengths (e.g. 6s instead of 5s)
         print("Recording started...")
         frames: list[MatLike] = []
         dropped_frames: int = 0
@@ -134,6 +145,9 @@ class OpenCVCamera:
         time_end: float = time.monotonic() + settings.duration_s
         completed: bool = False
         try:
+            # NOTE: On slower computers, the error handling might make the
+            # actual FPS be slightly different from the input one, which would
+            # result in slightly longer video lengths (e.g. 6s instead of 5s)
             while time.monotonic() < time_end:
                 frame = self.capture_frame()
                 _ = writer.write(frame)
