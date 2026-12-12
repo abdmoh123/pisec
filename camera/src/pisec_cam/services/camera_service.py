@@ -5,8 +5,12 @@ from dataclasses import dataclass
 # TODO: Remove dependency on opencv for MatLike data structure
 from cv2.typing import MatLike
 
+from pisec_cam.config import settings
 from pisec_cam.core.cameras.camera import Camera
 from pisec_cam.core.serializers.serializer import Serializer
+from pisec_cam.services.factories.stream_settings_factory import (
+    create_stream_settings,
+)
 from pisec_cam.services.file_manager import FileManager
 from pisec_cam.services.file_name_generator import (
     generate_timestamp_photo_name,
@@ -34,13 +38,13 @@ class CameraService:
         Args:
             seconds: The number of seconds to record.
         """
-        print(f"Recording for {seconds} seconds")
-        data: list[MatLike] = self.camera.start_recording(seconds)
-        print(f"Recorded {len(data)} frames successfully!")
+        stream_settings = create_stream_settings(settings.camera_type, seconds)
 
-        print(f"Saving video: {generate_timestamp_video_name()}...")
-        self.file_manager.save_data(
-            data, generate_timestamp_video_name, self.serializer
+        print(
+            f"Recording for {seconds}s to {generate_timestamp_video_name()}..."
+        )
+        self.file_manager.save_video(
+            self.camera, stream_settings, generate_timestamp_video_name
         )
         print("Video saved succesfully!")
 
