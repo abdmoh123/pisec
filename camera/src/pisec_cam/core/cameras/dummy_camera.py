@@ -6,13 +6,16 @@ from pathlib import Path
 from types import TracebackType
 from typing import Self
 
-import numpy as np
 from cv2.typing import MatLike
 
+from pisec_cam.core.cameras.utils import (
+    generate_black_frame,
+    generate_white_frame,
+)
 from pisec_cam.core.stream_settings import StreamSettings
 
-_black_frame: MatLike = np.zeros((480, 640, 3), dtype=np.uint8)
-_white_frame: MatLike = np.full((480, 640, 3), 255, dtype=np.uint8)
+_black_frame: MatLike = generate_black_frame(640, 480)
+_white_frame: MatLike = generate_white_frame(640, 480)
 
 
 @dataclass
