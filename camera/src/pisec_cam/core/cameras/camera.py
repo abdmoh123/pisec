@@ -25,6 +25,15 @@ class Camera(Protocol):
         """Releases the camera."""
         ...
 
+    @property
+    def fps(self) -> float:
+        """The fps of the camera.
+
+        Returns:
+            The configured frame-rate of the camera.
+        """
+        ...
+
     def capture_frame(self) -> MatLike:
         """Captures the current frame from the camera.
 

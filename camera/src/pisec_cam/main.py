@@ -104,7 +104,7 @@ def record(
     with create_camera(settings.camera_type) as camera:
         # Negative max_files disables the check
         file_manager = FileManager(video_dir_path, max_files=-1)
-        serializer = OpenCVSerializer()
+        serializer = OpenCVSerializer(camera.fps)
         camera_service = CameraService(camera, serializer, file_manager)
         camera_service.record_video(seconds)
 
@@ -124,7 +124,7 @@ def shoot(photo_dir: str | None = None) -> None:
     with create_camera(settings.camera_type) as camera:
         # Negative max_files disables the check
         file_manager = FileManager(photo_dir_path, max_files=-1)
-        serializer = OpenCVSerializer()
+        serializer = OpenCVSerializer(camera.fps)
         camera_service = CameraService(camera, serializer, file_manager)
         camera_service.take_photo()
 

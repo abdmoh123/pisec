@@ -15,6 +15,7 @@ from cv2 import (  # type: ignore[attr-defined]
 )
 from cv2.typing import MatLike
 
+from pisec_cam.core.cameras.utils import generate_black_frame
 from pisec_cam.core.stream_settings import StreamSettings
 from pisec_cam.core.types.video_codec import VideoCodec
 
@@ -66,6 +67,15 @@ class OpenCVCamera:
         """Releases the camera."""
         self.disable()
 
+    @property
+    def fps(self) -> float:
+        """The fps of the camera.
+
+        Returns:
+            The configured frame-rate of the camera.
+        """
+        return self._fps
+
     def capture_frame(self) -> MatLike:
         """Captures the current frame from the camera.
 
@@ -107,12 +117,14 @@ class OpenCVCamera:
         while time.monotonic() < time_end:
             ret, frame = self.camera.read()
 
-            # If the frame couldn't be captured, drop it
+            # If the frame couldn't be captured, drop it and use preivous one
             if not ret:
-                dropped_frames += 1
+                if len(frames) == 0:
+                    frames.append(black_frame)
+
                 # Extend the previous frame to keep the frame pacing consistent
-                frames.append(frames[len(frames) - 1])
-                continue
+                frame = frames[len(frames) - 1]
+                dropped_frames += 1
 
             frames.append(frame)
         print(f"Captured {len(frames)} frames, dropped {dropped_frames} frames")
@@ -141,16 +153,25 @@ class OpenCVCamera:
                     f"{settings.codec} codec not implemented"
                 )
 
+        # Fallback frame if first frame failed to be captured
+        black_frame = generate_black_frame(width, height)
+
         print("Recording started...")
         time_end: float = time.monotonic() + settings.duration_s
         completed: bool = False
+        previous_frame: MatLike | None = None
         try:
             # NOTE: On slower computers, the error handling might make the
             # actual FPS be slightly different from the input one, which would
             # result in slightly longer video lengths (e.g. 6s instead of 5s)
             while time.monotonic() < time_end:
-                frame = self.capture_frame()
+                ret, frame = self.camera.read()
+                if not ret:
+                    frame = previous_frame or black_frame
+
                 _ = writer.write(frame)
+                previous_frame = frame
+
             completed = True
         finally:
             writer.release()
