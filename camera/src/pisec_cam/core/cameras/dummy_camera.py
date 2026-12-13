@@ -67,6 +67,15 @@ class DummyCamera:
             self._frame_count += 1
             yield frame
 
+    @property
+    def fps(self) -> float:
+        """The fps of the camera.
+
+        Returns:
+            The configured frame-rate of the camera.
+        """
+        raise NotImplementedError()
+
     def capture_frame(self) -> MatLike:
         """Captures the current frame from the fake camera.
 
@@ -121,6 +130,7 @@ class DummyCamera:
         """
         # TODO: Add input in constructor for a callback for this function to
         # write with
+        raise NotImplementedError()
 
     def enable(self) -> None:
         """Enables the fake camera.
