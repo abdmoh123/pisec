@@ -6,7 +6,7 @@ DOCKER_PATH = "docker"
 [tools]
 uv = "0.13.5"
 
-[tasks.init]
+[tasks.restore]
 description = "Initialize the project and install all dependencies"
 run = """
 #!/usr/bin/env bash
@@ -53,25 +53,21 @@ $CMD
 
 [tasks.ruff]
 description = "Run ruff linter"
-depends = "init"
 run = "uv run ruff check"
 hide = true
 
 [tasks.mypy]
 description = "Run mypy linter"
-depends = "init"
 run = "uv run mypy ."
 hide = true
 
 [tasks.pyright]
 description = "Run basedpyright linter"
-depends = "init"
 run = "uv run basedpyright ."
 hide = true
 
 [tasks.check-format]
 description = "Check if code is formatted"
-depends = "init"
 run = "uv run ruff format --check"
 
 [tasks.lint]
@@ -82,7 +78,6 @@ run = [
 
 [tasks.test]
 description = "Run tests"
-depends = "init"
 run = "uv run pytest"
 
 [tasks.check]
