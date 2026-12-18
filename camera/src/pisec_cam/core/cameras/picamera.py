@@ -6,7 +6,7 @@ from pathlib import Path
 from types import TracebackType
 from typing import Any, Self
 
-from cv2.typing import MatLike
+from pisec_cam.typing import MatLike
 from picamera2 import Picamera2  # type: ignore[import-not-found]
 from picamera2.encoders import Encoder, H264Encoder  # type: ignore[import-not-found]
 from picamera2.outputs import FfmpegOutput, Output  # type: ignore[import-not-found]

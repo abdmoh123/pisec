@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import Protocol
 
-from cv2.typing import MatLike
+from pisec_cam.typing import MatLike
 
 
 class Serializer(Protocol):

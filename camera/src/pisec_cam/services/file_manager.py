@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from cv2.typing import MatLike
+from pisec_cam.typing import MatLike
 
 from pisec_cam.core.cameras.camera import Camera
 from pisec_cam.core.serializers.serializer import Serializer

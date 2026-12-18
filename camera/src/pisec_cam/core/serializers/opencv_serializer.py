@@ -7,7 +7,7 @@ from cv2 import (  # type: ignore[attr-defined]
     VideoWriter,
     VideoWriter_fourcc,  # pyright: ignore[reportAttributeAccessIssue, reportUnknownVariableType]
 )
-from cv2.typing import MatLike
+from pisec_cam.typing import MatLike
 
 from pisec_cam.core.exceptions.serialization import SerializationError
 

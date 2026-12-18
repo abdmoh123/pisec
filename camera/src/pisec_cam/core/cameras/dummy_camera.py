@@ -6,7 +6,7 @@ from pathlib import Path
 from types import TracebackType
 from typing import Self
 
-from cv2.typing import MatLike
+from pisec_cam.typing import MatLike
 
 from pisec_cam.core.cameras.utils import (
     generate_black_frame,

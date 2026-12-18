@@ -2,9 +2,6 @@
 
 from dataclasses import dataclass
 
-# TODO: Remove dependency on opencv for MatLike data structure
-from cv2.typing import MatLike
-
 from pisec_cam.config import settings
 from pisec_cam.core.cameras.camera import Camera
 from pisec_cam.core.serializers.serializer import Serializer
@@ -16,6 +13,7 @@ from pisec_cam.services.file_name_generator import (
     generate_timestamp_photo_name,
     generate_timestamp_video_name,
 )
+from pisec_cam.typing import MatLike
 
 
 @dataclass(frozen=True)

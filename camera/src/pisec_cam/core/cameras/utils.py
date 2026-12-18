@@ -1,7 +1,7 @@
 """Utility functions for use in cameras module."""
 
 import numpy as np
-from cv2.typing import MatLike
+from pisec_cam.typing import MatLike
 
 
 def generate_black_frame(width: int, height: int) -> MatLike:
