@@ -34,7 +34,7 @@ class OpenCVSerializer:
             SerializationError: If the video could not be written.
         """
         out = VideoWriter(
-            filename=file_path,
+            filename=str(file_path),
             fourcc=VideoWriter_fourcc(*"mp4v"),  # pyright: ignore[reportUnknownArgumentType]
             fps=self._fps,
             frameSize=data[0].shape[1::-1],  # pyright: ignore[reportAny]
@@ -64,6 +64,6 @@ class OpenCVSerializer:
         Raises:
             SerializationError: If the image could not be written.
         """
-        res: bool = cv2.imwrite(file_path, data)
+        res: bool = cv2.imwrite(str(file_path), data)
         if not res:
             raise SerializationError(file_path)
