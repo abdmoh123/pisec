@@ -1,7 +1,8 @@
 """Main SurveillanceSystem loop with video uploads to a remote server."""
 
 from dataclasses import dataclass
-from typing import override
+
+from typing_extensions import override
 
 from pisec_cam.core.api.api_service_context import APIServiceContext
 from pisec_cam.fsms.camera.types import CameraState

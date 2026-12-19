@@ -1,8 +1,8 @@
 """Global type aliases."""
 
-from typing import Any
+from typing import Any, TypeAlias
 
 import numpy as np
 from numpy.typing import NDArray
 
-type MatLike = NDArray[np.integer[Any] | np.floating[Any]]  # pyright: ignore[reportExplicitAny]
+MatLike: TypeAlias = NDArray[np.integer[Any] | np.floating[Any]]  # pyright: ignore[reportExplicitAny]

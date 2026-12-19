@@ -4,13 +4,18 @@ from abc import ABC
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from enum import Enum, StrEnum
+from typing import Generic, TypeAlias, TypeVar
 
 from pisec_cam.core.exceptions.state_machine import TransitionError
 
-type _Transition[S, C] = tuple[S, Action[C], Guard[C] | None]
+S = TypeVar("S", bound=Enum)
+E = TypeVar("E", bound=Enum)
+C = TypeVar("C", bound="SMContext")
 
-type Action[C] = Callable[[C], None]
-type Guard[C] = Callable[[C], bool]
+Action: TypeAlias = Callable[[C], None]
+Guard: TypeAlias = Callable[[C], bool]
+
+_Transition: TypeAlias = tuple[S, Action[C], Guard[C] | None]
 
 
 @dataclass(kw_only=True)
@@ -21,7 +26,7 @@ class SMContext(ABC):
 
 
 @dataclass
-class StateMachine[S: Enum, E: Enum, C: SMContext]:
+class StateMachine(Generic[S, E, C]):
     """State machine implementation.
 
     Attributes:

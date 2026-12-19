@@ -1,0 +1,24 @@
+[env]
+UV_PYTHON = "/usr/bin/python3"
+CAMERA_TYPE="pi"
+
+[tasks.restore]
+description = "Install all uv dependencies and installs picamera2 via apt"
+usage = '''
+flag "-f --force" help="Replaces the current venv with a new one"
+flag "-s --skip-apt" help="Skips installing/updating picamera2 via apt"
+'''
+run = """
+#!/usr/bin/env bash
+if [ "${usage_skip_apt:-false}" == "false" ]; then
+    sudo apt-get update && sudo apt-get install -y python3-picamera2 python3-opencv
+fi
+
+if [ "${usage_force:-false}" = "true" ]; then
+    uv venv --system-site-packages --clear
+else
+    uv venv --system-site-packages --allow-existing
+fi
+
+uv sync --dev
+"""

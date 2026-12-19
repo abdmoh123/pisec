@@ -3,17 +3,16 @@ name = "pisec-cam"
 version = "0.3.0"
 description = "Camera service client app for the Pisec system"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.11"
 dependencies = [
     "httpx2>=2.13.1",
-    "opencv-python-headless>=5.0.0.93",
     "pydantic[email]>=2.13.3",
     "typer>=0.24.1",
     "websockets>=16.0",
 ]
 
 [project.optional-dependencies]
-pi = [ "picamera2>=0.3.39; sys_platform == 'linux' and platform_machine == 'aarch64'" ]
+desktop = [ "opencv-python-headless>=5.0.0.93" ]
 
 [dependency-groups]
 dev = [

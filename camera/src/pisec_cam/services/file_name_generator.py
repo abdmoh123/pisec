@@ -2,10 +2,11 @@
 
 import datetime
 from collections.abc import Callable
+from typing import TypeAlias
 
 __timestamp_format: str = "%Y-%m-%d_%H-%M-%S"
 
-type FileNameGenerator = Callable[[], str]
+FileNameGenerator: TypeAlias = Callable[[], str]
 
 
 def generate_timestamp_video_name(file_ext: str = "mp4") -> str:

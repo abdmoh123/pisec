@@ -1,10 +1,10 @@
 """Authenticator class inheriting httpx.Auth."""
 
 from collections.abc import Generator
-from typing import override
 
 import httpx2
 from httpx2 import Request, Response
+from typing_extensions import override
 
 from pisec_cam.core.models.credential import Credential
 

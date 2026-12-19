@@ -1,7 +1,8 @@
 """Main SurveillanceSystem loop with no API connection."""
 
 from dataclasses import dataclass
-from typing import override
+
+from typing_extensions import override
 
 from pisec_cam.fsms.camera.types import CameraState
 from pisec_cam.policies.loop_policy import AbstractLoopPolicy

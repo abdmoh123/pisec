@@ -1,18 +1,18 @@
 """Pi camera 2 implementation for raspberry pi devices."""
-# pyright: reportMissingImports=false, reportUnknownMemberType=false, reportUnknownVariableType=false, reportUnknownArgumentType=false
+# pyright: reportMissingImports=false, reportUnknownMemberType=false, reportUnknownVariableType=false, reportUnknownArgumentType=false, reportMissingTypeStubs=false, reportAttributeAccessIssue=false
 
 import time
 from pathlib import Path
 from types import TracebackType
 from typing import Any, Self
 
-from pisec_cam.typing import MatLike
-from picamera2 import Picamera2  # type: ignore[import-not-found]
-from picamera2.encoders import Encoder, H264Encoder  # type: ignore[import-not-found]
-from picamera2.outputs import FfmpegOutput, Output  # type: ignore[import-not-found]
+from picamera2 import Picamera2  # type: ignore[import-untyped]
+from picamera2.encoders import Encoder, H264Encoder  # type: ignore[import-untyped]
+from picamera2.outputs import FfmpegOutput, Output  # type: ignore[import-untyped]
 
 from pisec_cam.core.stream_settings import StreamSettings
 from pisec_cam.core.types.video_codec import VideoCodec
+from pisec_cam.typing import MatLike
 
 
 class PiCamera:

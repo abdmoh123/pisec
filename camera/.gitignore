@@ -16,6 +16,8 @@ mise.local.toml
 .mise.toml
 .mise.local.toml
 
+.miserc.toml
+
 # Generated photos and video at default paths
 recordings/
 photos/
