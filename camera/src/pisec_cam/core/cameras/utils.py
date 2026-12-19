@@ -1,6 +1,7 @@
 """Utility functions for use in cameras module."""
 
 import numpy as np
+
 from pisec_cam.typing import MatLike
 
 

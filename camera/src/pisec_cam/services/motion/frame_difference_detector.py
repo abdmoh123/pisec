@@ -5,9 +5,9 @@ from dataclasses import dataclass
 
 import cv2
 import numpy as np
-from pisec_cam.typing import MatLike
 
 from pisec_cam.core.cameras.camera import Camera
+from pisec_cam.typing import MatLike
 
 
 @dataclass(frozen=True)

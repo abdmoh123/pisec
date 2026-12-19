@@ -13,11 +13,11 @@ from cv2 import (  # type: ignore[attr-defined]
     VideoWriter,
     VideoWriter_fourcc,  # pyright: ignore[reportAttributeAccessIssue, reportUnknownVariableType]
 )
-from pisec_cam.typing import MatLike
 
 from pisec_cam.core.cameras.utils import generate_black_frame
 from pisec_cam.core.stream_settings import StreamSettings
 from pisec_cam.core.types.video_codec import VideoCodec
+from pisec_cam.typing import MatLike
 
 
 @dataclass

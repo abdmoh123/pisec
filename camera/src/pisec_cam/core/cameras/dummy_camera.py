@@ -6,13 +6,12 @@ from pathlib import Path
 from types import TracebackType
 from typing import Self
 
-from pisec_cam.typing import MatLike
-
 from pisec_cam.core.cameras.utils import (
     generate_black_frame,
     generate_white_frame,
 )
 from pisec_cam.core.stream_settings import StreamSettings
+from pisec_cam.typing import MatLike
 
 _black_frame: MatLike = generate_black_frame(640, 480)
 _white_frame: MatLike = generate_white_frame(640, 480)

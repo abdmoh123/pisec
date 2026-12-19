@@ -7,9 +7,9 @@ from cv2 import (  # type: ignore[attr-defined]
     VideoWriter,
     VideoWriter_fourcc,  # pyright: ignore[reportAttributeAccessIssue, reportUnknownVariableType]
 )
-from pisec_cam.typing import MatLike
 
 from pisec_cam.core.exceptions.serialization import SerializationError
+from pisec_cam.typing import MatLike
 
 
 class OpenCVSerializer:
@@ -37,7 +37,7 @@ class OpenCVSerializer:
             filename=str(file_path),
             fourcc=VideoWriter_fourcc(*"mp4v"),  # pyright: ignore[reportUnknownArgumentType]
             fps=self._fps,
-            frameSize=data[0].shape[1::-1],  # pyright: ignore[reportAny]
+            frameSize=data[0].shape[1::-1],
         )
         writer_error: Exception | None = None
         try:

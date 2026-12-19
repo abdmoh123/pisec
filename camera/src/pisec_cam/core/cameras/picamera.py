@@ -1,5 +1,6 @@
 """Pi camera 2 implementation for raspberry pi devices."""
 # pyright: reportMissingImports=false, reportUnknownMemberType=false, reportUnknownVariableType=false, reportUnknownArgumentType=false, reportMissingTypeStubs=false, reportAttributeAccessIssue=false
+# mypy: ignore-errors
 
 import time
 from pathlib import Path

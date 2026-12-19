@@ -3,12 +3,11 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from pisec_cam.typing import MatLike
-
 from pisec_cam.core.cameras.camera import Camera
 from pisec_cam.core.serializers.serializer import Serializer
 from pisec_cam.core.stream_settings import StreamSettings
 from pisec_cam.services.file_name_generator import FileNameGenerator
+from pisec_cam.typing import MatLike
 
 
 @dataclass(frozen=True)
