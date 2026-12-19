@@ -13,11 +13,11 @@ WORKDIR /app
 
 # Installs dependencies via uv venv 
 COPY pyproject.toml uv.lock ./
-RUN uv sync --locked --no-install-project
+RUN uv sync --extra desktop --locked --no-install-project
 
 # Copies the source code in and installs it
 COPY . ./
-RUN uv sync --locked
+RUN uv sync --extra desktop --locked
 
 # Create data directory with permissions
 ENV DATA_DIR=/data/
