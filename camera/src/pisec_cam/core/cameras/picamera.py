@@ -119,7 +119,7 @@ class PiCamera:
                     f"{settings.codec} codec not implemented"
                 )
 
-        output: Output = FfmpegOutput(file_path)
+        output: Output = FfmpegOutput(str(file_path))
 
         print("Recording started...")
         completed: bool = False
