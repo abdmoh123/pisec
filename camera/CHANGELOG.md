@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Downgraded to python 3.11 for better Raspberry Pi support (debian bookworm)
 - FPS values are in floats instead of integers
 - All time values (e.g. sleep time) are floats instead of integers
 
