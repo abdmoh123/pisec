@@ -35,6 +35,7 @@ src/pisec_cam/recordings/
 **/mise.local.toml
 **/.mise.local.toml
 **/mise.lock
+**/.miserc.toml
 
 Dockerfile
 .dockerignore
