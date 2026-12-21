@@ -22,3 +22,35 @@ fi
 
 uv sync --dev
 """
+
+[tasks.build]
+description = "Builds the python wheel"
+usage = '''
+arg "<platform>" default="wheel" help="Type of build" { choices "wheel" "image" }
+flag "-v --verbose" help="Run in verbose mode (only when building wheel)"
+flag "-n --dry-run" help="Output what command would be run"
+'''
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Add verbose flag if specified
+EXTRA_ARGS=""
+if [ "${usage_verbose:-false}" = "true" ]; then
+    EXTRA_ARGS=" --verbose"
+fi
+
+# Choose type of build
+case "$usage_platform" in
+    wheel) CMD="uv build$EXTRA_ARGS" ;;
+    image) CMD="$DOCKER_PATH build --platform linux/arm64 -f Dockerfile.pi -t pisec-cam:pi ." ;;
+esac
+
+# Print the command if dry running instead of running the command
+if [ "${usage_dry_run:-false}" = "true" ]; then
+    echo $CMD
+    exit 0
+fi
+
+$CMD
+'''
