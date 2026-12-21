@@ -32,9 +32,19 @@ This system continues looping until the service is force-stopped (SIGINT) or an 
 
 As this system has a sleep stage, the amount of data transferred can be massively reduced, which is ideal for metered mobile data plans.
 
+## Development Environments
+
+This project supports both Pi devices and generic systems.
+
+Pi systems run the project using the system interpreter as the picamera2 and opencv packages are installed using apt for compatibility reasons.
+Generic systems install all dependencies using uv.
+
+To switch between Pi or generic environments, set the MISE_ENV environment variable to pi (can be done in .miserc.toml or shell startup script e.g. .bashrc).
+If the MISE_ENV environment variable is left unset, the project will assume you are developing for generic systems.
+
 ## Building
 
-Run `uv build` to build a wheel binary (+ archive) for the CLI app.
+Run `mise run build` to build a wheel binary (+ archive) for the CLI app.
 
 This can be installed using a package manager like pip or uv.
 
@@ -44,9 +54,23 @@ pip install pisec_cam-{version}-py3-none-any.whl
 
 Where `{version}` is the version of the application.
 
+> [!NOTE]
+> For Pi systems, you should install the wheel to the system (using pip) and
+> not a virtual environment.
+
+### Docker
+
+To build the docker image, 2 docker files have been included: One for pi systems and one for generic devices.
+
+The command to build the docker image can be seen below:
+
+```bash
+mise run build image
+```
+
 ## Usage
 
-After building an executable script with `uv sync`, you can run this service in the terminal with the following command:
+After installing the required dependencies using `mise restore`, you can run this service in the terminal with the following command:
 
 ```bash
 pisec-cam serve --wait-time-ms 1000 --delta-ms 500 --video-length-s 5 --video-dir ./recordings --max-files 5
